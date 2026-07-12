@@ -8,4 +8,4 @@ app.include_router(customers_router, prefix="/customers", tags=["customers"])
 
 @app.get("/health")
 async def health():
-    return {"status": "ok"}
+    return {"status": "healthy"}
