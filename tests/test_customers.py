@@ -35,6 +35,7 @@ async def test_get_customer_not_found():
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         response = await client.get("/customers/999")
     assert response.status_code == 404
+    assert response.json() == {"detail": "Customer not found"}
 
 
 @pytest.mark.asyncio
